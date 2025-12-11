@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header>
+        <div class="logo">F<small>AKE</small> N<small>EWS</small> D<small>ETECTION</small></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+              
+                <li><a href="#detect">Detector</a></li>
+                <li><a href="#team">Team Members</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h1 class="hidden">Welcome to Fake News Detector</h1>
+        <p class="hidden">In today's digital world, misinformation spreads faster than ever. Don't fall for fake news—analyze and verify with our Machine Learning & Deep Learning Models-driven Fake News Detector!</p>
+        <button onclick="scrollToSection('detect')" class="hidden">Try Now</button>
+    </section>
+
+   
+
+    <section id="detect">
+        <h2 class="hidden">Check Your News</h2>
+        <div class="hidden detection-box">
+            <textarea id="newsInput" placeholder="Enter news text..."></textarea>
+            <img id="hand" src="{{ url_for('static', filename='pinochio_hand.png') }}" alt="Hand">
+            <img id="nose" src="{{ url_for('static', filename='pinochio_nose.png') }}" alt="Nose" draggable="false">
+            <img id="pinocchio" src="{{ url_for('static', filename='pinochio.png') }}" alt="Pinocchio">
+            <div id="speechBubble" class="speech hidden">
+                <p id="speechText">Pull my nose, the truth it shows!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <h2 class="hidden">About the Project.</h2>
+    
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'howItWorks')">How It Works?</button>
+            <button class="tab-button" onclick="openTab(event, 'whatAreUsed')">What Are Used?</button>
+            <button class="tab-button" onclick="openTab(event, 'teamMembers')">Who made it?</button>
+        </div>
+    
+        <!-- Tab Content -->
+        <div id="howItWorks" class="tab-content active">
+            <h3>How It Works</h3>
+            <p>Our system detects fake news using machine learning and deep learning models.<br> Users enter a news statement, which is preprocessed to remove unnecessary characters and structured for analysis.<br>
+                 The text is then converted into numerical form using TF-IDF vectorization.<br>
+                The system uses BERT, Logistic Regression, Random Forest, and Decision Tree models to analyze the news.
+                <br> A Voting Classifier combines their predictions for higher accuracy.<br>
+                If fake news is detected, Pinocchio’s nose extends, and a warning message appears.<br> If the news is real, the nose shrinks, confirming authenticity.<br>
+                
+                Additionally, the system stores past queries in an Excel file, helping refine future predictions. <br> This ensures an accurate, engaging, and interactive fake news detection experience!</p>
+        </div>
+    
+        <div id="whatAreUsed" class="tab-content">
+            <h3>What Are Used</h3>
+            <p>  
+                🔹 <strong>Machine Learning Models:</strong> Logistic Regression, Random Forest, and Decision Tree analyze text patterns. <br>  
+                🔹 <strong>Deep Learning Model:</strong> BERT (Bidirectional Encoder Representations from Transformers) enhances contextual understanding. <br>  
+                🔹 <strong>Voting Classifier:</strong> Combines multiple model predictions for higher accuracy. <br>  
+                🔹 <strong>TF-IDF Vectorization:</strong> Converts text into numerical format for analysis. <br>  
+                🔹 <strong>Flask API:</strong> Handles user input and processes predictions. <br>  
+                🔹 <strong>Joblib:</strong> Loads machine learning models efficiently. <br>  
+                🔹 <strong>re (Regular Expressions):</strong> Cleans and preprocesses text. <br>  
+                🔹 <strong>NumPy:</strong> Performs numerical computations for predictions. <br>  
+                🔹 <strong>Excel Database:</strong> Stores user queries for future learning. <br>  
+                🔹 <strong>Pinocchio-Themed UI:</strong> An interactive design where Pinocchio’s nose extends for fake news and shrinks for real news, making detection fun and engaging. 🚀  
+                </p>
+        </div>
+    
+        <div id="teamMembers" class="tab-content">
+            <p><strong>Meet the team behind this project:</strong></p>
+            <p>Group H-5</p>
+            <p>S Manikandan (224011101482)</p>
+            <p>S Madhesh (224011101479)</p>
+            <p>K Manikandan (224011101480)</p>
+            <p>S Mervin Jerish (224011101486)</p>
+            <p>S Mohammed Thamees (224011101490)</p>
+        </div>
+    </section>
+    
+</body>
+</html>
